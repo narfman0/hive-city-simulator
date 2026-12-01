@@ -1,0 +1,16 @@
+{
+	"about": "Building kinds. One building fills one cell of one deck. Units are abstract: water, sewage, refuse and smog are amounts per tick; weight and capacity (columns) are load units; lift is decks.",
+	"kinds": [
+		{"id": "hab", "name": "Hab block", "role": "hab", "pop": 100, "water": 1.0, "sewage": 0.8, "refuse": 0.3, "weight": 4},
+		{"id": "manufactory", "name": "Manufactory", "role": "factory", "workers": 60, "water": 0.6, "sewage": 0.2, "refuse": 0.5, "smog": 0.6, "goods": 1.0, "weight": 8},
+		{"id": "pump", "name": "Pump", "role": "pump", "capacity": 60, "lift": 4, "weight": 3},
+		{"id": "riser", "name": "Water riser", "role": "riser", "weight": 1},
+		{"id": "cistern", "name": "Cistern", "role": "cistern", "store": 400, "weight": 2},
+		{"id": "stack", "name": "Drop stack", "role": "stack", "capacity": 8, "weight": 1},
+		{"id": "stack_wide", "name": "Trunk stack", "role": "stack", "capacity": 40, "weight": 2},
+		{"id": "chute", "name": "Refuse chute", "role": "chute", "capacity": 6, "weight": 1},
+		{"id": "reclaimer", "name": "Reclamation plant", "role": "reclaimer", "capacity": 12, "yield": 0.7, "weight": 6},
+		{"id": "column", "name": "Column", "role": "column", "capacity": 150, "weight": 1},
+		{"id": "column_heavy", "name": "Heavy column", "role": "column", "capacity": 1400, "weight": 3}
+	]
+}

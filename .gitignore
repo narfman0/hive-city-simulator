@@ -1,0 +1,6 @@
+.godot/
+*.import
+
+assets/synty/
+shots/
+*.tmp

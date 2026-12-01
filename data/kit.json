@@ -1,0 +1,116 @@
+{
+	"about": "The look. Each building kind lists the models that can stand for it (one is picked per cell). Paths are server paths; tools/fetch_assets.sh puts them under the git-ignored assets/synty/. fit 'box' scales a model uniformly into width x height of a cell (fractions of the cell and of the deck height); fit 'tall' squeezes the footprint to width and stretches the model floor to ceiling, for trunks and columns. rotate turns the model first (degrees, x y z). tiers: stack up to this many models on top of each other while they fit under the deck above.",
+	"server": "http://srv.blastedstudios.com:49200",
+	"kinds": {
+		"hab": {
+			"fit": "box",
+			"width": 0.96,
+			"height": 0.95,
+			"models": [
+				"assets/POLYGON_SciFi_City_SourceFiles_v5/Source_Files/FBX/SM_Building_Shack_01.gltf",
+				"assets/POLYGON_SciFi_City_SourceFiles_v5/Source_Files/FBX/SM_Building_Shack_02.gltf",
+				"assets/POLYGON_SciFiWorlds_SourceFiles_v4/Sourcefiles/FBX/SM_Bld_Crate_Building_01.gltf",
+				"assets/POLYGON_SciFiWorlds_SourceFiles_v4/Sourcefiles/FBX/SM_Bld_Crate_Building_02.gltf",
+				"assets/POLYGON_SciFi_City_SourceFiles_v5/Source_Files/FBX/SM_Bld_Raised_01.gltf",
+				"assets/POLYGON_Apocalypse_SourceFiles_v3/Source_Files/FBX/SM_Bld_Trailer_Damaged_01.gltf"
+			],
+			"tiers": 3
+		},
+		"manufactory": {
+			"fit": "box",
+			"width": 0.97,
+			"height": 0.95,
+			"models": [
+				"assets/POLYGON_SciFi_City_SourceFiles_v5/Source_Files/FBX/SM_Bld_Power_01.gltf",
+				"assets/POLYGON_SciFi_City_SourceFiles_v5/Source_Files/FBX/SM_Bld_Power_03.gltf",
+				"assets/POLYGON_SciFiWorlds_SourceFiles_v4/Sourcefiles/FBX/SM_Bld_Scav_Refinery_01.gltf",
+				"assets/POLYGON_SciFiWorlds_SourceFiles_v4/Sourcefiles/FBX/SM_Bld_Scav_Refinery_02.gltf",
+				"assets/POLYGON_SciFiWorlds_SourceFiles_v4/Sourcefiles/FBX/SM_Bld_Scav_Refinery_03.gltf",
+				"assets/POLYGON_SciFiWorlds_SourceFiles_v4/Sourcefiles/FBX/SM_Bld_Scav_Refinery_04.gltf",
+				"assets/POLYGON_SciFi_City_SourceFiles_v5/Source_Files/FBX/SM_Bld_Warehouse_01.gltf"
+			]
+		},
+		"pump": {
+			"fit": "box",
+			"width": 0.85,
+			"height": 0.6,
+			"models": [
+				"assets/POLYGON_SciFiWorlds_SourceFiles_v4/Sourcefiles/FBX/SM_Bld_Scav_Refinery_Pump_01.gltf"
+			]
+		},
+		"riser": {
+			"fit": "tall",
+			"width": 0.28,
+			"rotate": [
+				0,
+				0,
+				90
+			],
+			"models": [
+				"assets/POLYGON_CyberCity_SourceFiles_v3/SourceFiles/FBX/Buildings/SM_Bld_Pipe_Large_Circular_01.gltf"
+			]
+		},
+		"cistern": {
+			"fit": "box",
+			"width": 0.9,
+			"height": 0.8,
+			"models": [
+				"assets/POLYGON_Apocalypse_SourceFiles_v3/Source_Files/FBX/SM_Bld_WaterTank_01.gltf",
+				"assets/POLYGON_SciFiWorlds_SourceFiles_v4/Sourcefiles/FBX/SM_Bld_Watertank_01.gltf"
+			]
+		},
+		"stack": {
+			"fit": "tall",
+			"width": 0.3,
+			"models": [
+				"assets/POLYGON_Apocalypse_SourceFiles_v3/Source_Files/FBX/SM_Bld_SmokeStack_01.gltf"
+			]
+		},
+		"stack_wide": {
+			"fit": "tall",
+			"width": 0.55,
+			"models": [
+				"assets/POLYGON_SciFiWorlds_SourceFiles_v4/Sourcefiles/FBX/SM_Bld_Scav_Refinery_Smoke_Stack_01.gltf"
+			]
+		},
+		"chute": {
+			"fit": "tall",
+			"width": 0.3,
+			"models": [
+				"assets/POLYGON_Construction_SourceFiles_v4/SourceFiles/FBX/SM_Prop_Rubbish_Chute_01.gltf"
+			]
+		},
+		"reclaimer": {
+			"fit": "box",
+			"width": 0.9,
+			"height": 0.9,
+			"models": [
+				"assets/POLYGON_SciFiWorlds_SourceFiles_v4/Sourcefiles/FBX/SM_Bld_Scav_Refinery_Silo_01.gltf",
+				"assets/POLYGON_SciFiWorlds_SourceFiles_v4/Sourcefiles/FBX/SM_Bld_Scav_Refinery_Silo_02.gltf",
+				"assets/POLYGON_SciFiWorlds_SourceFiles_v4/Sourcefiles/FBX/SM_Bld_Scav_Refinery_Silo_04.gltf"
+			]
+		},
+		"column": {
+			"fit": "tall",
+			"width": 0.3,
+			"models": [
+				"assets/POLYGON_Construction_SourceFiles_v4/SourceFiles/FBX/SM_Bld_Concrete_Pillar_01.gltf"
+			]
+		},
+		"column_heavy": {
+			"fit": "tall",
+			"width": 0.5,
+			"models": [
+				"assets/POLYGON_SciFiWorlds_SourceFiles_v4/Sourcefiles/FBX/SM_Bld_Column_01.gltf",
+				"assets/POLYGON_SciFiWorlds_SourceFiles_v4/Sourcefiles/FBX/SM_Bld_Column_02.gltf"
+			]
+		}
+	},
+	"props": {
+		"refuse": [
+			"assets/POLYGON_Apocalypse_SourceFiles_v3/Source_Files/FBX/SM_Prop_TrashPile_01.gltf",
+			"assets/POLYGON_Apocalypse_SourceFiles_v3/Source_Files/FBX/SM_Prop_TrashPile_02.gltf",
+			"assets/POLYGON_SciFi_City_SourceFiles_v5/Source_Files/FBX/SM_Prop_RubbishPile_01.gltf"
+		]
+	}
+}
