@@ -23,9 +23,9 @@
 	"smog_sink_open": 0.3,
 	"smog_sink_slab": 0.02,
 	"smog_vent": 0.04,
-	"grime_rate": 0.0006,
+	"grime_rate": 0.0008,
 	"grime_refuse": 0.5,
 	"grime_effluent": 1.0,
 	"grime_smog": 1.0,
-	"grime_half": 30.0
+	"grime_half": 150.0
 }

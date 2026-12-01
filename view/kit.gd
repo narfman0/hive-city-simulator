@@ -24,15 +24,17 @@ static func load_model(server_path: String) -> PackedScene:
 	return load(p) as PackedScene
 
 
-func load_file(path: String = "res://data/kit.json") -> void:
+## Read the kit. With `with_models` false only the fitting rules are read, as if no model had
+## been fetched.
+func load_file(path: String = "res://data/kit.json", with_models: bool = true) -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
 	for id: String in data.get("kinds", {}):
 		var entry: Dictionary = data["kinds"][id]
 		var kind := entry.duplicate()
-		kind["scenes"] = _load_all(entry.get("models", []))
+		kind["scenes"] = _load_all(entry.get("models", []) if with_models else [])
 		kinds[id] = kind
 	for id: String in data.get("props", {}):
-		props[id] = _load_all(data["props"][id])
+		props[id] = _load_all(data["props"][id] if with_models else [])
 
 
 func _load_all(paths: Array) -> Array[PackedScene]:

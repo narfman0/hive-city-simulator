@@ -13,7 +13,7 @@ extends Node3D
 const CELL := 8.0
 const DECK_H := 10.0
 const SLAB_T := 0.6
-const SUMP_PER_METRE := 300.0  ## effluent per sump cell that draws as one metre of depth
+const SUMP_PER_METRE := 1500.0  ## effluent per sump cell that draws as one metre of depth
 
 const OVERLAYS: Array[String] = ["none", "stench", "water", "sewage", "structure"]
 
@@ -238,8 +238,13 @@ func _make_sump() -> void:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color(0.035, 0.032, 0.014, 0.93)
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.roughness = 0.04
-	mat.metallic = 0.35
+	mat.roughness = 0.15
+	mat.metallic = 0.3
+	mat.specular = 0.3
+	# A faint sick glow, so the lake reads in the dark.
+	mat.emission_enabled = true
+	mat.emission = Color(0.05, 0.075, 0.02)
+	mat.emission_energy_multiplier = 0.6
 	plane.material = mat
 	_sump = MeshInstance3D.new()
 	_sump.mesh = plane
@@ -530,10 +535,12 @@ func _sync_overlay(y: int) -> void:
 		match overlay:
 			"stench":
 				var filth := hv.refuse[i] + hv.effluent[i] + hv.smog[i]
-				if filth > 0.5:
-					var t := 1.0 - exp(-filth / 120.0)
-					col = Color(0.35, 0.5, 0.15).lerp(Color(0.55, 0.25, 0.05), t)
-					col.a = 0.25 + 0.7 * t
+				if filth > 1.0:
+					# Filth spans orders of magnitude between a swept deck and the sump:
+					# 10 reads green, 100 yellow, 1000 and up red.
+					var t := clampf((log(filth) / log(10.0) - 1.0) / 2.0, 0.0, 1.0)
+					col = _ramp(t)
+					col.a = 0.35 + 0.5 * t
 			"water":
 				if role == HiveDefs.ROLE_PUMP or role == HiveDefs.ROLE_RISER or role == HiveDefs.ROLE_CISTERN:
 					col = Color(0.1, 0.8, 1.0, 1.0) if hv.pressure[i] == 1 else Color(0.5, 0.2, 0.2, 1.0)

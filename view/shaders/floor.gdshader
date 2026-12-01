@@ -50,7 +50,7 @@ void fragment() {
 		float puddle = smoothstep(0.5, 0.62, depth * 0.95 + blotch * 0.5);
 		vec3 sludge = mix(vec3(0.016, 0.014, 0.009), vec3(0.045, 0.036, 0.018), grain);
 		col = mix(col, sludge, puddle * 0.96);
-		rough = mix(rough + 0.15 * gmask, 0.06, puddle);
+		rough = mix(rough + 0.15 * gmask, 0.2, puddle);
 	} else {
 		// Slab edges: drips run down from whatever is on top.
 		float drip = fbm(vec2((wpos.x + wpos.z) * 1.3, wpos.y * 0.25));
@@ -62,5 +62,6 @@ void fragment() {
 	ALBEDO = col;
 	ROUGHNESS = rough;
 	METALLIC = 0.1;
+	SPECULAR = 0.35;
 	EMISSION = ov.rgb * ov.a * overlay_on * 0.35;
 }

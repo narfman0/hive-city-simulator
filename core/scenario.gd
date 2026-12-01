@@ -39,6 +39,28 @@ static func starter(rng_seed: int = 1) -> Hive:
 	rng.seed = rng_seed
 	var top := 5
 
+	# Where trunks run, as [x, z, lowest deck, kinds from that deck up].
+	var trunks := [
+		# Water: one trunk that runs out of lift below the top deck, one with a relay pump,
+		# one that stops a deck short.
+		[5, 5, 0, ["pump", "riser", "riser", "riser", "riser", "riser"]],
+		[17, 17, 0, ["pump", "riser", "riser", "pump", "riser", "riser"]],
+		[17, 5, 0, ["pump", "riser", "riser", "riser", "riser"]],
+		# Sewage: a narrow stack that dumps into the sump, a trunk stack ending at a reclaimer.
+		[7, 5, 1, ["stack", "stack", "stack", "stack", "stack"]],
+		[15, 17, 1, ["stack_wide", "stack_wide", "stack_wide", "stack_wide", "stack_wide"]],
+		# Refuse: one chute for the whole hive.
+		[5, 7, 1, ["chute", "chute", "chute", "chute", "chute"]],
+	]
+	# Cells that must keep their floor on every deck: under columns and trunks.
+	var keep := {}
+	for z in range(3, hv.d, 6):
+		for x in range(3, hv.w, 6):
+			keep[Vector2i(x, z)] = true
+	for t: Array in trunks:
+		keep[Vector2i(t[0], t[1])] = true
+
+	# The open shaft down the middle, plus a few holes knocked in the upper decks.
 	var holes := {}
 	for z in [11, 12]:
 		for x in [11, 12]:
@@ -52,20 +74,14 @@ static func starter(rng_seed: int = 1) -> Hive:
 		var deck_holes := holes.duplicate()
 		if y >= 3:
 			for _i in 6:
-				deck_holes[Vector2i(rng.randi_range(0, hv.w - 1), rng.randi_range(0, hv.d - 1))] = true
+				var hole := Vector2i(rng.randi_range(0, hv.w - 1), rng.randi_range(0, hv.d - 1))
+				if not keep.has(hole):
+					deck_holes[hole] = true
 		floor_deck(hv, y, deck_holes)
 
-	# Water: one trunk that runs out of lift below the top deck, one with a relay pump, one
-	# that stops a deck short.
-	trunk(hv, 5, 5, 0, ["pump", "riser", "riser", "riser", "riser", "riser"])
-	trunk(hv, 17, 17, 0, ["pump", "riser", "riser", "pump", "riser", "riser"])
-	trunk(hv, 17, 5, 0, ["pump", "riser", "riser", "riser", "riser"])
-	# Sewage: a narrow stack that dumps into the sump, a trunk stack ending at a reclaimer.
-	trunk(hv, 7, 5, 1, ["stack", "stack", "stack", "stack", "stack"])
-	trunk(hv, 15, 17, 1, ["stack_wide", "stack_wide", "stack_wide", "stack_wide", "stack_wide"])
+	for t: Array in trunks:
+		trunk(hv, t[0], t[1], t[2], t[3])
 	hv.build(hv.defs.id_of("reclaimer"), 15, 1, 19)
-	# Refuse: one chute for the whole hive.
-	trunk(hv, 5, 7, 1, ["chute", "chute", "chute", "chute", "chute"])
 
 	var hab := hv.defs.id_of("hab")
 	var fac := hv.defs.id_of("manufactory")

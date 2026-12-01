@@ -37,8 +37,7 @@ func _ready() -> void:
 	hv.find_top()
 
 	var kit := HiveKit.new()
-	if _args.get("art", "1") != "0":
-		kit.load_file()
+	kit.load_file("res://data/kit.json", _args.get("art", "1") != "0")
 	print("kit: %d of %d models loaded" % [kit.loaded, kit.wanted])
 	_make_world()
 	view = HiveView.new()
@@ -103,6 +102,7 @@ func _make_world() -> void:
 	# Not a sun: the wash of work lights from the deck above, dim and cold.
 	sun.light_color = Color(0.78, 0.84, 1.0)
 	sun.light_energy = 0.55
+	sun.light_specular = 0.0  # or it glares white off every wet floor facing it
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 700.0
 	add_child(sun)

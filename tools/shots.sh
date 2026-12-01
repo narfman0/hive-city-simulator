@@ -18,7 +18,7 @@ declare -A SHOTS=(
 	[ov_stench]="ticks=1200 deck=2 overlay=stench pitch=60 yaw=35 dist=170"
 	[ov_water]="ticks=300 deck=5 overlay=water pitch=60 yaw=35 dist=170"
 	[ov_sewage]="ticks=300 deck=2 overlay=sewage pitch=60 yaw=35 dist=170"
-	[ov_structure]="ticks=900 deck=4 overlay=structure pitch=60 yaw=35 dist=170"
+	[ov_structure]="ticks=1200 deck=4 overlay=structure pitch=55 yaw=35 dist=110 x=45 z=45"
 	[no_art]="ticks=600 deck=5 art=0 pitch=50 yaw=35 dist=150 ui=0"
 )
 names=("$@")
@@ -31,6 +31,7 @@ for name in "${names[@]}"; do
 	( timeout 900 tools/soft_godot.sh -- shot="shots/$name.png" $args > "shots/$name.log" 2>&1
 	  if grep -q "^wrote" "shots/$name.log" && ! grep -q "SCRIPT ERROR" "shots/$name.log"; then echo "ok   $name"; else echo "FAIL $name (see shots/$name.log)"; fi ) &
 	running=$((running + 1))
+	sleep 3  # xvfb-run -a races for a display number when started together
 	if (( running >= JOBS )); then wait -n; running=$((running - 1)); fi
 done
 wait

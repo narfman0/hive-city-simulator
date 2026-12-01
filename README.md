@@ -23,7 +23,8 @@ PgUp/PgDn change deck, Tab outside view, Space pause, 1-5 overlays, Esc drop the
 ## Checking it
 
 ```
-godot --headless -s res://tools/run_tests.gd     # must end with ALL PASS and exit 0
+tools/check.sh                                   # sim tests + headless smoke: CHECK PASS
+godot --headless -s res://tools/report.gd        # what the sim says, deck by deck
 tools/shots.sh                                   # pictures into shots/, rendered on the CPU
 ```
 
