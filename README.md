@@ -36,4 +36,9 @@ tools/shots.sh                                   # pictures into shots/, rendere
   so retuning does not break them.
 - Tuning lives in `data/`, not in code.
 - Art is never committed: the Synty models are licensed to the owner, not the public.
+  The MIT licence below covers the code, not those models.
 - The setting is original. No Games Workshop names, factions or text.
+
+## Licence
+
+MIT: see `LICENSE`.
